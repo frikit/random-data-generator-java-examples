@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "email", "firstName", "lastName", "createdAt", "status", "marketingOptIn", "address"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "email": { "type": "string", "format": "email", "maxLength": 254 },
+    "firstName": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "lastName": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "phone": { "type": "string", "pattern": "^\\+[1-9][0-9]{7,14}$" },
+    "dateOfBirth": { "type": "string", "format": "date" },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "status": { "enum": ["ACTIVE", "SUSPENDED", "CLOSED"] },
+    "marketingOptIn": { "type": "boolean" },
+    "company": { "type": ["string", "null"], "maxLength": 80 },
+    "address": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["street", "city", "postalCode", "countryCode"],
+      "properties": {
+        "street": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "postalCode": { "type": "string", "pattern": "^[0-9]{5}$" },
+        "countryCode": { "enum": ["US", "DE", "FR"] }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z]{3,12}$" }
+    }
+  }
+}
