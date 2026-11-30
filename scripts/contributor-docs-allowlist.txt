@@ -1,0 +1,5 @@
+# Exceptions for scripts/verify_contributor_docs.py: one per line, as "name <text>", "unchecked <glob>" or "unlisted <glob>".
+
+
+# The file that only imports AGENTS.md.
+unlisted CLAUDE.md
