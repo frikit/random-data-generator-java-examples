@@ -30,10 +30,11 @@ class ConstraintDrivenGenerationTest {
     private static final int INVOICES = 500;
 
     /**
-     * The constraints that object generation does not read: {@code @Digits}, which is not among the constraints it
-     * supports, and the domain's own class-level constraints, whose invariants span fields.
+     * The constraints that object generation cannot meet: the domain's own class-level constraints, whose invariants
+     * span fields. {@code @Digits} is not among the constraints it reads either, but a {@code BigDecimal} keeps the
+     * scale of its bounds, two places here, so prices and totals meet it.
      */
-    private static final List<String> LEFT_TO_FIXTURES = List.of("Digits", "ConsistentInvoice", "VatIdMatchesCountry");
+    private static final List<String> LEFT_TO_FIXTURES = List.of("ConsistentInvoice", "VatIdMatchesCountry");
 
     @Test
     void everyConstraintThatObjectGenerationReadsHolds(GeneratorConfig config) {
@@ -79,9 +80,8 @@ class ConstraintDrivenGenerationTest {
                 .map(violation -> violation.substring(violation.lastIndexOf('(') + 1, violation.length() - 1))
                 .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
 
-        // Without BillingFixtures, prices and totals have more decimals than @Digits allows, totals disagree with
-        // their lines, and a VAT id need not belong to the customer's country. If object generation learns one of
-        // these, this test fails, and the fixture's override or rule for it can go.
+        // Without BillingFixtures, totals disagree with their lines, and a VAT id need not belong to the customer's
+        // country. If object generation learns one of these, this test fails, and the fixture's rule for it can go.
         for (String constraint : LEFT_TO_FIXTURES) {
             assertTrue(violated.getOrDefault(constraint, 0L) > 0, constraint + " never violated: " + violated);
         }

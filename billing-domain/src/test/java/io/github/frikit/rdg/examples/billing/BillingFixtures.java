@@ -22,7 +22,8 @@ import java.math.BigDecimal;
  * <ul>
  *   <li>Realistic names and product descriptions in the country's language. A constraint such as {@code @NotBlank}
  *       on {@code firstName} wins over the field's name, so without an override it gets random letters.
- *   <li>Prices in whole cents. {@code @Digits} is not among the constraints that object generation reads.
+ *   <li>Unit prices in a shop's range, narrower than the constraints allow. They have two decimal places, as the
+ *       constraints' bounds do.
  *   <li>The invariants of {@code @ConsistentInvoice} and {@code @VatIdMatchesCountry}, which span fields.
  * </ul>
  *
