@@ -1,0 +1,13 @@
+# random-data-generator-java-examples
+
+> Showcases of random-data-generator in Java: small but real projects, each with its own build, whose tests show how a team uses random-data-generator-core and the JUnit extension of random-data-generator-java.
+
+## Docs
+
+- [README](README.md): the showcases, the pinned versions, and how to build and check them
+- [billing-domain](billing-domain/README.md): the billing domain (Gradle): Bean Validation constraints, locale-aware customers, seeded fixtures and replay
+- [api-contracts](api-contracts/README.md): the API contracts (Maven): records generated from a hand-written JSON Schema and validated against it
+
+## Development
+
+- [AGENTS.md](AGENTS.md): contributor rules, layout, commands, how to work and the definition of done

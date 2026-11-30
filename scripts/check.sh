@@ -33,4 +33,8 @@ step "api-contracts (Maven)"
 mvn -B -ntp -f api-contracts/pom.xml clean verify || fail "api-contracts (see above)"
 
 echo
+# Every name the docs give (paths, classes, commands, links) still exists, and llms.txt indexes every
+# document.
+python3 -I scripts/verify_contributor_docs.py . || fail "the docs name something that does not exist"
+
 echo "All checks passed."
