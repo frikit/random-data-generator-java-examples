@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# The gate: run it before every commit. It installs the pinned random-data-generator builds, checks that every
-# showcase names them, and builds every showcase from clean: formatting (Spotless with palantir-java-format),
-# compilation and tests. Any failure stops it.
+# The gate: run it before every commit. It checks the names the docs give (scripts/verify_contributor_docs.py),
+# installs the pinned random-data-generator builds, checks that every showcase names them, and builds every showcase
+# from clean: formatting (Spotless with palantir-java-format), compilation and tests. Any failure stops it.
 #
 # Usage: scripts/check.sh
 set -euo pipefail
@@ -19,6 +19,9 @@ fail() {
 }
 
 scripts/require_java21.sh
+# Every name the docs give (paths, classes, commands, links) still exists, and llms.txt indexes every
+# document. It takes a moment, so it runs before the builds.
+python3 -I scripts/verify_contributor_docs.py . || fail "the docs name something that does not exist"
 command -v mvn >/dev/null 2>&1 || fail "Maven (mvn) is not on PATH; api-contracts builds with it."
 
 step "Install the pinned random-data-generator builds"
@@ -33,8 +36,4 @@ step "api-contracts (Maven)"
 mvn -B -ntp -f api-contracts/pom.xml clean verify || fail "api-contracts (see above)"
 
 echo
-# Every name the docs give (paths, classes, commands, links) still exists, and llms.txt indexes every
-# document.
-python3 -I scripts/verify_contributor_docs.py . || fail "the docs name something that does not exist"
-
 echo "All checks passed."
