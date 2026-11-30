@@ -46,8 +46,8 @@ and `BillingFixtures` handles each:
   unconstrained `firstName` gets a name of the locale. The fixtures override the names and the line descriptions
   with the locale's generators. `STRICT` semantic mode brings back the address: its coherence pass writes one real
   place of the locale (street, city, postal code) into the constrained fields where the constraints allow it.
-- **`@Digits` is not read**, but a `BigDecimal` keeps the scale of its bounds, so prices and totals have the two
-  places `@Digits` asks for. The fixtures narrow unit prices to a shop's range (`BigDecimalGenerator` with a scale).
+- **`@Digits` is not read**, but a `BigDecimal` keeps the scale of its bounds, at least two places, so prices and
+  totals have the two places `@Digits` asks for. The fixtures narrow unit prices to a shop's range (`BigDecimalGenerator` with a scale).
 - **Invariants that span fields are the domain's.** The totals, the due date, the currency and the VAT id come from
   rules and overrides that follow the other fields. Rules and overrides are not checked against the constraints,
   so every test validates what they produce too.

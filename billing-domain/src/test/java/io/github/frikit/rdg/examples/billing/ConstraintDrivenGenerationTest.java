@@ -32,7 +32,7 @@ class ConstraintDrivenGenerationTest {
     /**
      * The constraints that object generation cannot meet: the domain's own class-level constraints, whose invariants
      * span fields. {@code @Digits} is not among the constraints it reads either, but a {@code BigDecimal} keeps the
-     * scale of its bounds, two places here, so prices and totals meet it.
+     * scale of its bounds, at least two places, so prices and totals meet it.
      */
     private static final List<String> LEFT_TO_FIXTURES = List.of("ConsistentInvoice", "VatIdMatchesCountry");
 
