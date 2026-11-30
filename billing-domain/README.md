@@ -29,7 +29,7 @@ is issued, and a VAT id has the format of the customer's country.
 
 | Test | Shows | API |
 | --- | --- | --- |
-| `ConstraintDrivenGenerationTest` | 500 invoices from the constraints alone break none of the constraints that object generation reads, checked by Hibernate Validator; what is left over is `@Digits` and the two class-level constraints | `ObjectGenerator`, `RdgExtension`, an injected `GeneratorConfig` |
+| `ConstraintDrivenGenerationTest` | 500 invoices from the constraints alone break none of the constraints that object generation reads, checked by Hibernate Validator; what is left over is the two class-level constraints | `ObjectGenerator`, `RdgExtension`, an injected `GeneratorConfig` |
 | `InvoiceFixturesTest` | 500 invoices per country with no violation at all, totals recalculated independently, a test that refines the fixture with its own lines, and a tampered total that the validator refuses | `ObjectFaker` dependent and root rules, `GeneratorConfig` field overrides, `@ParameterizedTest` with an injected configuration |
 | `LocaleAwareCustomersTest` | Customers of three countries: real names, VAT ids of their country, street addresses with the house number where the country puts it, and cities no other country shares | `GeneratorConfig.locale`, `ObjectGenerationSemanticMode.STRICT`, `Generators.ofFirstName`, `ofLastName`, `ofRegex`, `ofCommerce` |
 | `SeededFixturesTest` | A pinned seed gives the same invoices; another seed gives others; a failing test prints its seed, and running it again with that seed regenerates the invoice it failed on | `@RdgSeed`, `rdg.junit.seed`, `RdgExtension.REPORT_ENTRY_KEY` |
@@ -46,19 +46,19 @@ and `BillingFixtures` handles each:
   unconstrained `firstName` gets a name of the locale. The fixtures override the names and the line descriptions
   with the locale's generators. `STRICT` semantic mode brings back the address: its coherence pass writes one real
   place of the locale (street, city, postal code) into the constrained fields where the constraints allow it.
-- **`@Digits` is not read.** A `BigDecimal` bounded by `@DecimalMin` and `@DecimalMax` can have many decimal places,
-  so the fixtures give unit prices with two (`BigDecimalGenerator` with a scale).
+- **`@Digits` is not read**, but a `BigDecimal` keeps the scale of its bounds, at least two places, so prices and
+  totals have the two places `@Digits` asks for. The fixtures narrow unit prices to a shop's range (`BigDecimalGenerator` with a scale).
 - **Invariants that span fields are the domain's.** The totals, the due date, the currency and the VAT id come from
   rules and overrides that follow the other fields. Rules and overrides are not checked against the constraints,
   so every test validates what they produce too.
 
 Two more things about this data, so that no test relies on them:
 
-- **Every invoice has the same issue date**, yesterday: the `@PastOrPresent` date is one fixed day in this core
-  version, so the fixtures' invoices differ in everything but that date.
-- **Emails drop accented letters** rather than transliterate them: a customer named Jérôme Dufour gets
-  `jrme.dufour@…`, and Petra Groß gets `petra.gro@…`. Street names and product names come from the locale's word
-  lists, not from its grammar (`8411 Prairie voie`, `Robust Holz Stuhl`).
+- **Issue dates spread over the ten years before today**: a `@PastOrPresent` date is up to ten years before the
+  clock, never the clock's own day.
+- **Emails romanize the names**: a customer named Jérôme Dufour gets `jerome.dufour@…`, and Petra Groß gets
+  `petra.gross@…`. Street names and product names come from the locale's word lists, not from its grammar
+  (`8411 Prairie voie`, `Robust Holz Stuhl`).
 
 ## Running one test with a seed
 
