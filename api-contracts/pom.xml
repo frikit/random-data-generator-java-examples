@@ -14,7 +14,7 @@
         <!-- random-data-generator-core: the pin of the repository's gradle.properties (coreVersion), which
              scripts/verify_pins.sh checks. Until core is on Maven Central it is a development version that
              scripts/install_core.sh installs to Maven local; nothing else comes from there. -->
-        <rdg.core.version>1.0.0-dev.0b86bdf1b4c6</rdg.core.version>
+        <rdg.core.version>1.0.0-dev.d0d38f667db0</rdg.core.version>
         <json-schema-validator.version>3.0.9</json-schema-validator.version>
         <jackson.version>3.3.0</jackson.version>
         <junit.version>6.1.3</junit.version>
