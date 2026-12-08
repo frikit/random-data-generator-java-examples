@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Installs the random-data-generator-java modules (jackson, junit, spring-boot-starter) at javaRevision
-# (gradle.properties) to Maven local as javaVersion, the development version 1.0.0-dev.<first 12 characters of
+# (gradle.properties) to Maven local as javaVersion, the development version 0.1.0-dev.<first 12 characters of
 # javaRevision>, for the showcases that use them, until they are on Maven Central. It builds a fresh clone of that
 # commit: the sibling checkout ${RDG_JAVA_DIR:-../random-data-generator-java} when it has the commit, else GitHub.
 # The checkout itself is never touched. The java repository's own build and verification metadata produce the jars.
@@ -34,8 +34,8 @@ if [[ ! "$java_revision" =~ ^[0-9a-f]{40}$ ]]; then
   echo "javaRevision in gradle.properties must be a full 40-character commit SHA, not '$java_revision'." >&2
   exit 1
 fi
-if [[ "$java_version" != "1.0.0-dev.${java_revision:0:12}" ]]; then
-  echo "javaVersion $java_version must be 1.0.0-dev.${java_revision:0:12}, named after javaRevision." >&2
+if [[ "$java_version" != "0.1.0-dev.${java_revision:0:12}" ]]; then
+  echo "javaVersion $java_version must be 0.1.0-dev.${java_revision:0:12}, named after javaRevision." >&2
   exit 1
 fi
 
