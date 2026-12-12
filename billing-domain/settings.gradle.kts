@@ -71,7 +71,8 @@ fun requireInstalledByScript(
                         .trim()
                         .split(" ")
                         .let { it[0] to it.getOrElse(1) { "" } }
-                version == "0.1.0-dev.${revision.take(12)}" && recorded == digest
+                Regex("""[0-9]+\.[0-9]+\.[0-9]+-dev\.${Regex.escape(revision.take(12))}""").matches(version) &&
+                    recorded == digest
             }
     if (!installed) {
         throw org.gradle.api.GradleException(
