@@ -5,11 +5,9 @@ hand-written JSON Schema files, the contract that the API and its clients agree 
 those same files with random-data-generator and check every one against them with an independent JSON Schema
 validator, so the test data can never drift from the contract.
 
-Maven, Java 17, standalone POM. It takes random-data-generator-core from Maven local (the pinned development
-version, until core is on Maven Central) and everything else from Maven Central:
+Maven, Java 17, standalone POM. It takes random-data-generator-core 0.1.0 and everything else from Maven Central:
 
 ```bash
-../scripts/install_core.sh   # the pinned development build of core, once
 mvn verify                   # or, from the repository root: mvn -f api-contracts/pom.xml verify
 ```
 

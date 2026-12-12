@@ -7,10 +7,8 @@ showcase is a directory with its own build and a README that says what it shows 
 the demonstration.
 
 - **Documentation of the Java API:** [frikit.github.io/random-data-generator-core/java/](https://frikit.github.io/random-data-generator-core/java/)
-- **Status:** nothing of the family is on Maven Central yet; the first release will be 0.1.0. Until then, the
-  showcases build against pinned development builds (`0.1.0-dev.<commit>`) that the scripts below build from source
-  and install into Maven local. Once the family is on Maven Central, the builds name the released versions and the
-  install scripts go.
+- **Status:** the showcases build against the released 0.1.0 of random-data-generator-core and
+  random-data-generator-java from Maven Central.
 
 ## Showcases
 
@@ -21,40 +19,38 @@ the demonstration.
 
 ## Running
 
-Needs JDK 21 or later (the showcases compile for Java 17), Maven on `PATH`, and the sibling checkouts
-`../random-data-generator-core` and `../random-data-generator-java`, or network access to clone them from GitHub.
+Needs JDK 21 or later (the showcases compile for Java 17), Maven on `PATH`, and network access to Maven Central.
 
 ```bash
 export JAVA_HOME=/path/to/jdk-21
-scripts/check.sh          # installs the pins, then builds and tests every showcase from clean
+scripts/check.sh          # checks the pins, then builds and tests every showcase from clean
 ```
 
-One showcase at a time, once the pins are installed:
+One showcase at a time:
 
 ```bash
-scripts/install_core.sh && scripts/install_java.sh
 ./gradlew -p billing-domain check
 mvn -f api-contracts/pom.xml verify
 ```
 
 ## The pins
 
-[`gradle.properties`](gradle.properties) pins the development builds every showcase uses:
+[`gradle.properties`](gradle.properties) pins the versions every showcase uses:
 
 | Property | What it is |
 | --- | --- |
-| `coreRevision`, `coreVersion` | The commit of random-data-generator-core, and its version `0.1.0-dev.<first 12 characters>` |
-| `javaRevision`, `javaVersion` | The commit of random-data-generator-java (its `jackson`, `junit` and `spring-boot-starter` modules), and its version |
+| `coreVersion` | The version of random-data-generator-core: `0.1.0`, from Maven Central |
+| `javaVersion` | The version of random-data-generator-java (its `jackson`, `junit` and `spring-boot-starter` modules): `0.1.0`, from Maven Central |
 
-- `scripts/install_core.sh` and `scripts/install_java.sh` build those commits from a fresh clone and install them into
-  Maven local, recording the commit and each jar's SHA-256 beside the jar. They do nothing when the recorded jars are
-  already there.
-- The java commit must pin the same core commit, because a showcase cannot take two versions of core: the pins move
-  core first, then java, then this repository.
+- With released versions, `scripts/install_core.sh` and `scripts/install_java.sh` do nothing. A development build
+  (`0.1.0-dev.<first 12 characters>`, with `coreRevision` or `javaRevision` naming its commit) is built from a fresh
+  clone and installed into Maven local, with the commit and each jar's SHA-256 recorded beside the jar.
+- The java version must be built against the same core, because a showcase cannot take two versions of core: the
+  pins move core first, then java, then this repository.
 - Each showcase names the versions in its own build, as a consumer project does. `scripts/verify_pins.sh` fails when
   one differs from the pins.
-- A Gradle showcase takes only the family's modules from Maven local, and refuses a jar that the scripts did not
-  install.
+- For a development build, a Gradle showcase takes only the family's modules from Maven local, and refuses a jar that
+  the scripts did not install.
 
 ## Repository layout
 

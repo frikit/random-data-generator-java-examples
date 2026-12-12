@@ -47,10 +47,12 @@ its README names**, so what a reader copies from it works.
 
 - **A JDK 21 or later** as `JAVA_HOME` (on macOS, `/usr/libexec/java_home -v 21`); the code targets Java 17.
 - **On `PATH`:** `git`, `python3` (the documentation check) and `mvn` (`api-contracts`).
-- **Network:** Maven Central and the plugin repositories of the builds; GitHub when a sibling checkout lacks a
-  pinned commit.
-- **The pinned builds:** `scripts/install_core.sh` and `scripts/install_java.sh` build core at `coreRevision` and java at
-  `javaRevision` from the sibling checkouts `../random-data-generator-core` and `../random-data-generator-java` (or
+- **Network:** Maven Central and the plugin repositories of the builds; GitHub when a development build is pinned
+  and a sibling checkout lacks its commit.
+- **The pinned builds:** the pins are the released 0.1.0 of core and java, from Maven Central, and the install scripts
+  do nothing. For a development build (`0.1.0-dev.<sha12>` with `coreRevision` or `javaRevision`),
+  `scripts/install_core.sh` and `scripts/install_java.sh` build core at `coreRevision` and java at `javaRevision`
+  from the sibling checkouts `../random-data-generator-core` and `../random-data-generator-java` (or
   `RDG_CORE_DIR`, `RDG_JAVA_DIR`) when they have those commits, else from GitHub, and never touch the checkouts.
   `RDG_CORE_REINSTALL=1` and `RDG_JAVA_REINSTALL=1` build them again.
 - **Outside the repository:** the install scripts write to `~/.m2/repository`, which every checkout and
@@ -66,9 +68,9 @@ its README names**, so what a reader copies from it works.
 | `api-contracts/` | Maven showcase: JSON Schema contracts under `src/test/resources/contracts`, generated payloads validated against them |
 | `scripts/check.sh` | The gate |
 | `scripts/verify_contributor_docs.py`, `scripts/contributor-docs-allowlist.txt` | The docs check that `scripts/check.sh` runs first, and its exceptions |
-| `scripts/install_core.sh`, `scripts/install_java.sh` | Build the pinned commits and install them into Maven local |
+| `scripts/install_core.sh`, `scripts/install_java.sh` | Build a pinned development build's commits and install them into Maven local; nothing for a release |
 | `scripts/verify_pins.sh` | Fails when a showcase's build names other versions than the pins |
-| `gradle.properties` | The pins: `coreRevision`, `coreVersion`, `javaRevision`, `javaVersion` |
+| `gradle.properties` | The pins: `coreVersion` and `javaVersion` (with `coreRevision` and `javaRevision` for a development build) |
 | `gradlew`, `gradle/wrapper/` | The wrapper every Gradle showcase runs with (`./gradlew -p <showcase>`) |
 
 ## Commands
@@ -86,7 +88,7 @@ RDG_JUNIT_SEED=<seed> ./gradlew -p billing-domain test --tests '<the failing tes
 
 ## How to work
 
-- **Reading the API.** Use the family's documentation and the public API of the pinned commits, not memory. Where the
+- **Reading the API.** Use the family's documentation and the public API of the pinned versions, not memory. Where the
   library does not do what a showcase needs, say so in the showcase's README and handle it in the open (an override,
   a rule), never by hiding it.
 - **Adding a showcase** (after the owner agrees):
@@ -99,9 +101,10 @@ RDG_JUNIT_SEED=<seed> ./gradlew -p billing-domain test --tests '<the failing tes
   4. Tests that generate many objects and judge them with something independent of the library (a validator, a
      parser, a recalculation), plus at least one that shows the check refuses bad data.
   5. A step in `scripts/check.sh`, a row in the README's showcase table and in the layout tables here.
-- **Moving the pins:** change `coreRevision` and `coreVersion` (`0.1.0-dev.<first 12 characters>`), or `javaRevision`
-  and `javaVersion`, together, in `gradle.properties` and in every showcase's build; the java commit must pin the same
-  core commit. Both commits must be on their repository's `main`. Then reread what `AGENTS.md` and the READMEs say
+- **Moving the pins:** change `coreVersion` and `javaVersion` in `gradle.properties` and in every showcase's build;
+  the java version must be built against the same core. For a development build, set `coreRevision` and
+  `coreVersion` (`0.1.0-dev.<first 12 characters>`), or `javaRevision` and `javaVersion`, together; the java commit
+  must pin the same core commit, and both commits must be on their repository's `main`. Then reread what `AGENTS.md` and the READMEs say
   about the library's behaviour: a new pin can make a sentence untrue.
 - **Upgrading a dependency** (after the owner agrees): change its version in the showcase's build
   (`billing-domain/build.gradle.kts`, `api-contracts/pom.xml`) to the latest stable release on Maven Central, run
