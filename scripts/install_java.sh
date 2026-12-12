@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
-# Installs the random-data-generator-java modules (jackson, junit, spring-boot-starter) at javaRevision
-# (gradle.properties) to Maven local as javaVersion, the development version 0.1.0-dev.<first 12 characters of
-# javaRevision>, for the showcases that use them, until they are on Maven Central. It builds a fresh clone of that
-# commit: the sibling checkout ${RDG_JAVA_DIR:-../random-data-generator-java} when it has the commit, else GitHub.
-# The checkout itself is never touched. The java repository's own build and verification metadata produce the jars.
+# A released javaVersion (gradle.properties) comes from Maven Central, and this script does nothing. A development
+# build is built from its commit: this script installs the random-data-generator-java modules (jackson, junit,
+# spring-boot-starter) at javaRevision to Maven local as javaVersion, <X.Y.Z>-dev.<first 12 characters of
+# javaRevision>, where X.Y.Z is java's next release (its development line without -SNAPSHOT, for example
+# 0.2.0-dev.<sha12>), for the showcases that use them. It builds a fresh clone of that commit: the sibling checkout
+# ${RDG_JAVA_DIR:-../random-data-generator-java} when it has the commit, else GitHub. The checkout itself is never
+# touched. The java repository's own build and verification metadata produce the jars.
 #
 # The java modules depend on the core commit that the java repository pins, and a showcase cannot take two core
 # versions, so the java commit must pin the same coreRevision as this repository: core moves first, then java, then
@@ -34,8 +36,9 @@ if [[ ! "$java_revision" =~ ^[0-9a-f]{40}$ ]]; then
   echo "javaRevision in gradle.properties must be a full 40-character commit SHA, not '$java_revision'." >&2
   exit 1
 fi
-if [[ "$java_version" != "0.1.0-dev.${java_revision:0:12}" ]]; then
-  echo "javaVersion $java_version must be 0.1.0-dev.${java_revision:0:12}, named after javaRevision." >&2
+if [[ ! "$java_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+-dev\.${java_revision:0:12}$ ]]; then
+  echo "javaVersion $java_version must be <X.Y.Z>-dev.${java_revision:0:12}, named after javaRevision," \
+    "with X.Y.Z java's next release." >&2
   exit 1
 fi
 
@@ -79,8 +82,8 @@ if ! git -C "$work/java" merge-base --is-ancestor "$java_revision" origin/main; 
 fi
 git -C "$work/java" -c advice.detachedHead=false checkout --quiet "$java_revision"
 
-# Both the core version and, while core is a development build, the core commit must match: once core is released,
-# both repositories drop coreRevision, and the version alone names the core.
+# Both the core version and, when core is a development build, the core commit must match. A released core has no
+# coreRevision in either repository, and the version alone names it.
 java_core_version="$(property coreVersion "$work/java/gradle.properties")"
 java_core_revision="$(property coreRevision "$work/java/gradle.properties")"
 if [[ "$java_core_version" != "$core_version" || "$java_core_revision" != "$core_revision" ]]; then

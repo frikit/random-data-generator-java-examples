@@ -11,9 +11,9 @@ val rdgJavaVersion = providers.gradleProperty("rdgJavaVersion").get()
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
-        // Until random-data-generator is on Maven Central, core and the JUnit extension are the development builds
-        // that scripts/install_core.sh and scripts/install_java.sh install to Maven local. Nothing else may come
-        // from Maven local, and these two come from nowhere else.
+        // A released core and JUnit extension come from Maven Central. A development build of either comes from
+        // Maven local, where scripts/install_core.sh and scripts/install_java.sh install it; then nothing else may
+        // come from Maven local, and these two come from nowhere else.
         if (rdgCoreVersion.contains("-dev.") || rdgJavaVersion.contains("-dev.")) {
             exclusiveContent {
                 forRepository { mavenLocal() }
@@ -71,7 +71,8 @@ fun requireInstalledByScript(
                         .trim()
                         .split(" ")
                         .let { it[0] to it.getOrElse(1) { "" } }
-                version == "0.1.0-dev.${revision.take(12)}" && recorded == digest
+                Regex("""[0-9]+\.[0-9]+\.[0-9]+-dev\.${Regex.escape(revision.take(12))}""").matches(version) &&
+                    recorded == digest
             }
     if (!installed) {
         throw org.gradle.api.GradleException(
