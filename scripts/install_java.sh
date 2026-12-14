@@ -3,7 +3,7 @@
 # build is built from its commit: this script installs the random-data-generator-java modules (jackson, junit,
 # spring-boot-starter) at javaRevision to Maven local as javaVersion, <X.Y.Z>-dev.<first 12 characters of
 # javaRevision>, where X.Y.Z is java's next release (its development line without -SNAPSHOT, for example
-# 0.2.0-dev.<sha12>), for the showcases that use them. It builds a fresh clone of that commit: the sibling checkout
+# 0.3.0-dev.<sha12>), for the showcases that use them. It builds a fresh clone of that commit: the sibling checkout
 # ${RDG_JAVA_DIR:-../random-data-generator-java} when it has the commit, else GitHub. The checkout itself is never
 # touched. The java repository's own build and verification metadata produce the jars.
 #
