@@ -50,7 +50,7 @@ its README names**, so what a reader copies from it works.
 - **Network:** Maven Central and the plugin repositories of the builds; GitHub when a development build is pinned
   and a sibling checkout lacks its commit.
 - **The pinned builds:** the pins are the released 0.2.0 of core and java, from Maven Central, and the install scripts
-  do nothing. For a development build (`0.2.0-dev.<sha12>` with `coreRevision` or `javaRevision`),
+  do nothing. For a development build (`0.3.0-dev.<sha12>` with `coreRevision` or `javaRevision`),
   `scripts/install_core.sh` and `scripts/install_java.sh` build core at `coreRevision` and java at `javaRevision`
   from the sibling checkouts `../random-data-generator-core` and `../random-data-generator-java` (or
   `RDG_CORE_DIR`, `RDG_JAVA_DIR`) when they have those commits, else from GitHub, and never touch the checkouts.
@@ -139,7 +139,7 @@ Eight repositories under [github.com/frikit](https://github.com/frikit), checked
 Every repository that builds against another one uses a released version of it from Maven Central. When it needs a
 merged change that is not released yet, it pins that commit as a development build instead, which the install scripts
 build: `<X.Y.Z>-dev.<sha12>`, where `X.Y.Z` is the next release of the pinned repository (its development line without
-`-SNAPSHOT`), for example `0.2.0-dev.<sha12>`. A change that crosses repositories lands in this order:
+`-SNAPSHOT`), for example `0.3.0-dev.<sha12>`. A change that crosses repositories lands in this order:
 core first, then each repository moves its pin to the merged commit (java before kotlin), the benchmarks and
 `-examples` repositories last. The user guides of every module are on the [documentation site](https://frikit.github.io/random-data-generator-core/).
 

@@ -44,7 +44,7 @@ mvn -f api-contracts/pom.xml verify
 
 - With released versions, `scripts/install_core.sh` and `scripts/install_java.sh` do nothing. A development build
   (`<X.Y.Z>-dev.<first 12 characters>`, with `X.Y.Z` the next release and `coreRevision` or `javaRevision` naming
-  its commit, for example `0.2.0-dev.<sha12>`) is built from a fresh clone and installed into Maven local, with the
+  its commit, for example `0.3.0-dev.<sha12>`) is built from a fresh clone and installed into Maven local, with the
   commit and each jar's SHA-256 recorded beside the jar.
 - The java version must be built against the same core, because a showcase cannot take two versions of core: the
   pins move core first, then java, then this repository.
