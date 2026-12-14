@@ -7,7 +7,7 @@ showcase is a directory with its own build and a README that says what it shows 
 the demonstration.
 
 - **Documentation of the Java API:** [frikit.github.io/random-data-generator-core/java/](https://frikit.github.io/random-data-generator-core/java/)
-- **Status:** the showcases build against the released 0.1.0 of random-data-generator-core and
+- **Status:** the showcases build against the released 0.2.0 of random-data-generator-core and
   random-data-generator-java from Maven Central.
 
 ## Showcases
@@ -39,8 +39,8 @@ mvn -f api-contracts/pom.xml verify
 
 | Property | What it is |
 | --- | --- |
-| `coreVersion` | The version of random-data-generator-core: `0.1.0`, from Maven Central |
-| `javaVersion` | The version of random-data-generator-java (its `jackson`, `junit` and `spring-boot-starter` modules): `0.1.0`, from Maven Central |
+| `coreVersion` | The version of random-data-generator-core: `0.2.0`, from Maven Central |
+| `javaVersion` | The version of random-data-generator-java (its `jackson`, `junit` and `spring-boot-starter` modules): `0.2.0`, from Maven Central |
 
 - With released versions, `scripts/install_core.sh` and `scripts/install_java.sh` do nothing. A development build
   (`<X.Y.Z>-dev.<first 12 characters>`, with `X.Y.Z` the next release and `coreRevision` or `javaRevision` naming
